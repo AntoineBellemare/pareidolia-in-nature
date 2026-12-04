@@ -1,0 +1,57 @@
+condition,biome,delta_x1e3,p,q
+"original photographs, full text",Boreal Forests/Taiga,0.6459709350175175,0.000999000999000999,0.002797202797202797
+"original photographs, full text",Deserts & Xeric Shrublands,0.6340301945534413,0.000999000999000999,0.002797202797202797
+"original photographs, full text",Flooded Grasslands & Savannas,0.2931944755929453,0.04295704295704296,0.06682206682206683
+"original photographs, full text",Mangroves,0.23058664949022253,0.12387612387612387,0.16528925619834708
+"original photographs, full text","Mediterranean Forests, Woodlands & Scrub",-0.08519374216275785,0.7012987012987013,0.7552447552447552
+"original photographs, full text",Montane Grasslands & Shrublands,1.076528167243062,0.000999000999000999,0.002797202797202797
+"original photographs, full text",Temperate Broadleaf & Mixed Forests,0.19690452158408747,0.12987012987012986,0.16528925619834708
+"original photographs, full text",Temperate Conifer Forests,-0.13519303178868564,0.7852147852147852,0.7852147852147852
+"original photographs, full text","Temperate Grasslands, Savannas & Shrublands",0.3251068407339073,0.003996003996003996,0.007992007992007992
+"original photographs, full text",Tropical & Subtropical Coniferous Forests,0.015825302608916132,0.4595404595404595,0.5361305361305361
+"original photographs, full text",Tropical & Subtropical Dry Broadleaf Forests,0.43965568145116174,0.00999000999000999,0.017482517482517484
+"original photographs, full text","Tropical & Subtropical Grasslands, Savannas & Shrublands",0.7573269673149773,0.000999000999000999,0.002797202797202797
+"original photographs, full text",Tropical & Subtropical Moist Broadleaf Forests,0.9294583134919236,0.000999000999000999,0.002797202797202797
+"original photographs, full text",Tundra,0.35674930827104795,0.001998001998001998,0.004662004662004662
+text: noun bag,Boreal Forests/Taiga,0.4248334216156069,0.000999000999000999,0.0034965034965034965
+text: noun bag,Deserts & Xeric Shrublands,0.003685398685984633,0.4865134865134865,0.6191989828353465
+text: noun bag,Flooded Grasslands & Savannas,0.03425661853686396,0.2837162837162837,0.3972027972027972
+text: noun bag,Mangroves,0.22757868895221905,0.001998001998001998,0.005594405594405594
+text: noun bag,"Mediterranean Forests, Woodlands & Scrub",-0.3114304504540869,1.0,1.0
+text: noun bag,Montane Grasslands & Shrublands,0.12744308159482473,0.007992007992007992,0.015984015984015984
+text: noun bag,Temperate Broadleaf & Mixed Forests,-0.4708546974882353,1.0,1.0
+text: noun bag,Temperate Conifer Forests,0.04885016803555674,0.24475524475524477,0.39160839160839167
+text: noun bag,"Temperate Grasslands, Savannas & Shrublands",-0.02580262810399531,0.6663336663336663,0.7773892773892773
+text: noun bag,Tropical & Subtropical Coniferous Forests,0.02778977366066676,0.2517482517482518,0.39160839160839167
+text: noun bag,Tropical & Subtropical Dry Broadleaf Forests,0.22082981467247018,0.002997002997002997,0.006993006993006993
+text: noun bag,"Tropical & Subtropical Grasslands, Savannas & Shrublands",0.4467170776078844,0.000999000999000999,0.0034965034965034965
+text: noun bag,Tropical & Subtropical Moist Broadleaf Forests,0.5786650599407135,0.000999000999000999,0.0034965034965034965
+text: noun bag,Tundra,0.1875966592149639,0.000999000999000999,0.0034965034965034965
+text: verb bag,Boreal Forests/Taiga,0.032591123940318455,0.15784215784215785,0.220979020979021
+text: verb bag,Deserts & Xeric Shrublands,0.046555356326068574,0.07392607392607392,0.14785214785214787
+text: verb bag,Flooded Grasslands & Savannas,0.10338518008835232,0.004995004995004995,0.017482517482517484
+text: verb bag,Mangroves,0.06547856346433346,0.04695304695304695,0.13146853146853146
+text: verb bag,"Mediterranean Forests, Woodlands & Scrub",-0.09337844204563282,0.993006993006993,0.997002997002997
+text: verb bag,Montane Grasslands & Shrublands,0.043463019798871835,0.07292707292707293,0.14785214785214787
+text: verb bag,Temperate Broadleaf & Mixed Forests,-0.11299215354175783,0.997002997002997,0.997002997002997
+text: verb bag,Temperate Conifer Forests,0.04153764827621127,0.17782217782217782,0.2263191354100445
+text: verb bag,"Temperate Grasslands, Savannas & Shrublands",0.04053451478571791,0.12887112887112886,0.220979020979021
+text: verb bag,Tropical & Subtropical Coniferous Forests,0.0367604138921705,0.15184815184815184,0.220979020979021
+text: verb bag,Tropical & Subtropical Dry Broadleaf Forests,0.08771058420340219,0.004995004995004995,0.017482517482517484
+text: verb bag,"Tropical & Subtropical Grasslands, Savannas & Shrublands",0.12488326449114763,0.000999000999000999,0.006993006993006993
+text: verb bag,Tropical & Subtropical Moist Broadleaf Forests,0.19775179582069594,0.000999000999000999,0.006993006993006993
+text: verb bag,Tundra,-0.035965463579790545,0.8681318681318682,0.997002997002997
+text: quality bag,Boreal Forests/Taiga,0.13842268411312034,0.015984015984015984,0.04755244755244755
+text: quality bag,Deserts & Xeric Shrublands,-0.13803174203481428,0.939060939060939,1.0
+text: quality bag,Flooded Grasslands & Savannas,0.13946708956634468,0.03196803196803197,0.07459207459207459
+text: quality bag,Mangroves,0.2295825682101305,0.012987012987012988,0.04755244755244755
+text: quality bag,"Mediterranean Forests, Woodlands & Scrub",-0.4526271610710574,1.0,1.0
+text: quality bag,Montane Grasslands & Shrublands,0.08283587962093367,0.12387612387612387,0.21678321678321677
+text: quality bag,Temperate Broadleaf & Mixed Forests,-0.6425679308212193,1.0,1.0
+text: quality bag,Temperate Conifer Forests,-0.10043789287168157,0.8741258741258742,1.0
+text: quality bag,"Temperate Grasslands, Savannas & Shrublands",-0.2620646518620674,1.0,1.0
+text: quality bag,Tropical & Subtropical Coniferous Forests,-0.014923704389449025,0.5904095904095904,0.9184149184149183
+text: quality bag,Tropical & Subtropical Dry Broadleaf Forests,0.20625769556264054,0.016983016983016984,0.04755244755244755
+text: quality bag,"Tropical & Subtropical Grasslands, Savannas & Shrublands",0.4475063150289563,0.000999000999000999,0.006993006993006993
+text: quality bag,Tropical & Subtropical Moist Broadleaf Forests,0.6669375399835772,0.000999000999000999,0.006993006993006993
+text: quality bag,Tundra,0.10451560342974696,0.052947052947052944,0.10589410589410589

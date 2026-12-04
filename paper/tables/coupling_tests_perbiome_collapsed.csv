@@ -1,0 +1,57 @@
+subset,biome,delta_x1e3,p,n_in
+sky,Tropical & Subtropical Dry Broadleaf Forests,0.9968113154172897,0.013993003498250875,102
+sky,Boreal Forests/Taiga,0.5551343783736229,0.025487256371814093,142
+sky,Tundra,0.45812735334038734,0.06046976511744128,92
+sky,Temperate Conifer Forests,0.42621546890586615,0.10194902548725637,147
+sky,Tropical & Subtropical Moist Broadleaf Forests,0.4254996310919523,0.14842578710644677,182
+sky,Tropical & Subtropical Coniferous Forests,0.34925772342830896,0.07096451774112944,79
+sky,Montane Grasslands & Shrublands,0.3141099587082863,0.21739130434782608,98
+sky,Mangroves,0.10941224172711372,0.3853073463268366,30
+sky,"Tropical & Subtropical Grasslands, Savannas & Shrublands",-0.035959528759121895,0.5272363818090955,111
+sky,Flooded Grasslands & Savannas,-0.0620037317276001,0.5417291354322838,50
+sky,"Mediterranean Forests, Woodlands & Scrub",-0.15715978224761784,0.6751624187906047,108
+sky,Deserts & Xeric Shrublands,-0.2752006985247135,0.7326336831584208,159
+sky,Temperate Broadleaf & Mixed Forests,-0.3789239563047886,0.855072463768116,209
+sky,"Temperate Grasslands, Savannas & Shrublands",-0.5803182139061391,0.9765117441279361,150
+sky_seeingas,Tropical & Subtropical Dry Broadleaf Forests,2.4066991172730923,0.0009995002498750624,40
+sky_seeingas,Mangroves,0.8004324045032263,0.10994502748625687,13
+sky_seeingas,Flooded Grasslands & Savannas,0.7997355423867702,0.2128935532233883,25
+sky_seeingas,Tropical & Subtropical Moist Broadleaf Forests,0.7714267121627927,0.11044477761119441,65
+sky_seeingas,"Tropical & Subtropical Grasslands, Savannas & Shrublands",0.502806156873703,0.24187906046976512,42
+sky_seeingas,Boreal Forests/Taiga,0.42047910392284393,0.1889055472263868,61
+sky_seeingas,Temperate Conifer Forests,0.39931293576955795,0.21839080459770116,60
+sky_seeingas,Tropical & Subtropical Coniferous Forests,0.35683915484696627,0.19290354822588707,29
+sky_seeingas,Montane Grasslands & Shrublands,0.3449798095971346,0.3103448275862069,50
+sky_seeingas,Tundra,0.1910175196826458,0.3613193403298351,44
+sky_seeingas,Deserts & Xeric Shrublands,0.17087813466787338,0.4222888555722139,64
+sky_seeingas,"Temperate Grasslands, Savannas & Shrublands",0.15531414828728884,0.3893053473263368,67
+sky_seeingas,Temperate Broadleaf & Mixed Forests,-0.1840702025219798,0.5892053973013494,88
+sky_seeingas,"Mediterranean Forests, Woodlands & Scrub",-0.676445837598294,0.8860569715142429,49
+sky_other,Boreal Forests/Taiga,0.6097406148910522,0.031984007996002,81
+sky_other,Tundra,0.6039084400981665,0.059470264867566215,48
+sky_other,Temperate Conifer Forests,0.472710351459682,0.11594202898550725,87
+sky_other,Montane Grasslands & Shrublands,0.44254097156226635,0.18340829585207397,48
+sky_other,Tropical & Subtropical Coniferous Forests,0.3255511401221156,0.1519240379810095,50
+sky_other,"Mediterranean Forests, Woodlands & Scrub",0.2689867978915572,0.26036981509245377,59
+sky_other,Tropical & Subtropical Moist Broadleaf Forests,0.1256659161299467,0.3773113443278361,117
+sky_other,Tropical & Subtropical Dry Broadleaf Forests,0.11705420911312103,0.39730134932533734,62
+sky_other,Mangroves,-0.33683376386761665,0.7536231884057971,17
+sky_other,"Tropical & Subtropical Grasslands, Savannas & Shrublands",-0.38268580101430416,0.8075962018990505,69
+sky_other,Temperate Broadleaf & Mixed Forests,-0.389596913009882,0.8315842078960519,121
+sky_other,Deserts & Xeric Shrublands,-0.48491545021533966,0.8285857071464268,95
+sky_other,Flooded Grasslands & Savannas,-0.5518486723303795,0.7841079460269865,25
+sky_other,"Temperate Grasslands, Savannas & Shrublands",-0.8746297680772841,0.9910044977511244,83
+not_sky,Boreal Forests/Taiga,0.6429357454180717,0.0004997501249375312,1056
+not_sky,Montane Grasslands & Shrublands,0.6189951673150063,0.0004997501249375312,700
+not_sky,Deserts & Xeric Shrublands,0.3661802038550377,0.02848575712143928,1128
+not_sky,"Tropical & Subtropical Grasslands, Savannas & Shrublands",0.31990744173526764,0.01699150424787606,844
+not_sky,Tundra,0.2686404623091221,0.0074962518740629685,742
+not_sky,"Temperate Grasslands, Savannas & Shrublands",0.1766395289450884,0.09145427286356822,1134
+not_sky,Tropical & Subtropical Moist Broadleaf Forests,0.1714604441076517,0.14492753623188406,1215
+not_sky,Temperate Conifer Forests,0.09873257658910006,0.2593703148425787,1066
+not_sky,Mangroves,0.02002716064453125,0.43278360819590206,166
+not_sky,Flooded Grasslands & Savannas,-0.15142466872930527,0.7801099450274862,449
+not_sky,Tropical & Subtropical Coniferous Forests,-0.15351944603025913,0.9180409795102449,387
+not_sky,Tropical & Subtropical Dry Broadleaf Forests,-0.19616400822997093,0.8520739630184908,648
+not_sky,Temperate Broadleaf & Mixed Forests,-0.20899134688079357,0.9165417291354323,1376
+not_sky,"Mediterranean Forests, Woodlands & Scrub",-0.4601862747222185,0.999000499750125,831
