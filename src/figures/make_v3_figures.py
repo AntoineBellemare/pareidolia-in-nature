@@ -60,7 +60,7 @@ def fig2_biome_bars():
     inat["delta_main"] = inat["delta_strat"]
     inat["p_main"] = inat["p_strat"]
     inat["q"] = bh_q(inat["p_main"].values)
-    p365 = pd.read_csv(EMB / "places365_strict/v3_biome_test_sentpool_resid.csv")
+    p365 = pd.read_csv(EMB / "places365_dedup/v3_biome_test_sentpool_resid.csv")
     p365["delta_main"] = p365["delta"]  # P365 has no taxa to stratify on
     p365["p_main"] = p365["p_one_sided"]
     p365["q"] = bh_q(p365["p_main"].values)
@@ -104,7 +104,7 @@ def fig2_biome_bars():
     axL.set_yticks(y)
     axL.set_yticklabels([short_biome(b) for b in order],
                         color="#222", fontsize=9)
-    axL.set_xlabel(r"within-iconic-taxon stratified $\Delta$ ($\times 10^{-3}$)",
+    axL.set_xlabel(r"taxon-stratified $\Delta$ ($\times 10^{-3}$)",
                    color="#222", fontsize=9.5)
     axL.set_title(
         f"A. iNaturalist species photos  ·  46,481 imgs · 2,158 motifs\n"
@@ -258,10 +258,10 @@ def fig5_earth_map():
         ax.set_title(title, color="#111", fontsize=11.5, pad=6)
 
     render_panel(ax_full, bd_full,
-                  "A. Full LLM-clean corpus  ·  stratified $\\Delta$  "
-                  "(matches Fig 2)")
+                  "A. Full anonymised corpus  ·  stratified $\\Delta$  "
+                  "(matches Figure 4A)")
     render_panel(ax_spec, bd_spec,
-                  "B. Spec A subset (motifs touching $\\leq 3$ biomes)  ·  "
+                  "B. Biome-specific motifs (touching $\\leq 3$ biomes)  ·  "
                   "stratified $\\Delta$")
 
     sm = plt.cm.ScalarMappable(cmap=cmap, norm=norm); sm.set_array([])
@@ -304,7 +304,7 @@ def fig11_breadth():
     # Top panel: stratified μΔ across 3 breadth groups (stratified only)
     ax_summary.set_facecolor("white")
     groups = ["SpecA", "Semi", "Universal"]
-    glabel = {"SpecA": "Spec A\n(≤ 3 biomes)",
+    glabel = {"SpecA": "Biome-specific\n(≤ 3 biomes)",
               "Semi": "Semi-universal\n(4–7 biomes)",
               "Universal": "Universal\n(≥ 8 biomes)"}
     x = np.arange(len(groups))
@@ -345,7 +345,7 @@ def fig11_breadth():
         vals = [sub.loc[b, "delta_strat"]*1000 if b in sub.index else 0
                  for b in biome_order]
         xpos = np.arange(len(biome_order)) + (i - 1)*bw2
-        ax_per.bar(xpos, vals, bw2, color=colors_g[g], label=g,
+        ax_per.bar(xpos, vals, bw2, color=colors_g[g], label={"SpecA": "Biome-specific", "Semi": "Semi-universal"}.get(g, g),
                     edgecolor="#222", lw=0.4)
     ax_per.axhline(0, color="#666", lw=0.5)
     ax_per.set_xticks(np.arange(len(biome_order)))
@@ -491,7 +491,7 @@ def fig_v2_controls():
     # has no taxa to stratify on).
     inat = pd.read_csv(EMB / "inat_basic/v3_biome_test_sentpool_resid.csv")[
         ["biome", "delta_strat"]].rename(columns={"delta_strat": "delta_inat"})
-    p365 = pd.read_csv(EMB / "places365_strict/v3_biome_test_sentpool_resid.csv")[
+    p365 = pd.read_csv(EMB / "places365_dedup/v3_biome_test_sentpool_resid.csv")[
         ["biome", "delta"]].rename(columns={"delta": "delta_p365"})
     rep = inat.merge(p365, on="biome")  # 11 shared biomes
     ax_B.set_facecolor("white")
@@ -587,7 +587,7 @@ def fig_v2_controls():
     ax_D.invert_yaxis()
     ax_D.set_xlabel(
         r"stratified $\mu\Delta$ across 14 biomes ($\times 10^{-3}$), "
-        r"LLM-clean motif text",
+        r"anonymised motif text",
         fontsize=9)
     ax_D.set_title(
         "D. Four-model robustness   ·   stratified $\\Delta$ is positive across all four "
@@ -688,7 +688,7 @@ def figS_biome_tell():
               label="swap null, 95% range")
     # Observed Δ markers
     for i, (o, c) in enumerate(zip(obs, colors_b)):
-        sig = swap_sorted.iloc[i]["p_swap_null"] < 0.05
+        sig = swap_sorted.iloc[i]["q_bh"] < 0.05
         axB.scatter(o, yb[i], s=120 if sig else 60,
                      c=c, edgecolors="#111",
                      linewidths=1.0 if sig else 0.5,
@@ -703,8 +703,8 @@ def figS_biome_tell():
                     color="#222", fontsize=9.5)
     axB.set_title(
         "B. Within-Glottolog-macroarea biome-swap null\n"
-        "6 / 14 biomes survive at $p < .05$ (circle = sig, "
-        "square = n.s.)",
+        f"{int((swap_sorted['q_bh'] < 0.05).sum())} / {len(swap_sorted)} biomes survive at FDR $q < .05$ "
+        "(circle = sig, square = n.s.)",
         color="#111", fontsize=11, fontweight="bold", loc="left", pad=10)
     axB.legend(loc="lower right", fontsize=8, frameon=True)
     axB.tick_params(colors="#222", labelsize=8)

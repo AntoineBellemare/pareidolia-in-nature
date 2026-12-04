@@ -64,11 +64,11 @@ def main():
 
     fig, (axA, axB) = plt.subplots(1, 2, figsize=(15, 6.4))
     fig.patch.set_facecolor("white")
-    panel(axA, Dl, Sl, biomes, "A  Remove the names (LLM-strip, perm null)",
+    panel(axA, Dl, Sl, biomes, "A  Remove the names (anonymised text, perm null)",
           fig, int(Sl.sum()), int(np.isfinite(Dl).sum()))
     nq = int((mat["q"] < 0.05).sum())
     panel(axB, Dm, Sm, biomes,
-          f"B  Hold the names constant (raw myths, matched null; {nq} survive FDR)",
+          f"B  Hold the names constant (original texts, matched null; {nq} survive FDR)",
           fig, int(Sm.sum()), int(np.isfinite(Dm).sum()))
     fig.suptitle("Per-taxon alignment converges across methods "
                  "(* marks significant biome-taxon cells)", fontsize=12, y=1.01)

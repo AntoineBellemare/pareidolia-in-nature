@@ -4,7 +4,7 @@ embeddings (mean pooling), full LLM-clean corpus (no biome-tell filter).
 Outputs:
   inat_basic/v3_biome_test_sentpool_marg_resid.csv  (marginal Δ on iNat)
   taxon_stratified_sentpool_iNat.csv                (stratified Δ on iNat)
-  places365_strict/v3_biome_test_sentpool_marg_resid.csv  (Places365 marginal)
+  places365_dedup/v3_biome_test_sentpool_marg_resid.csv  (Places365 marginal)
   v3_byTaxon_sentpool_iNat.csv                      (per-taxon decomposition)
   v3_breadth_sentpool_iNat.csv                      (Spec A / semi-univ / univ)
 """
@@ -62,7 +62,7 @@ def residualised_test(motif_emb, motif_ids, img_emb, img_meta,
         for k in range(n_perms):
             shuf = rng.permutation(in_b)
             null_marg[k] = per[shuf].mean() - per[~shuf].mean()
-        p_marg = float((null_marg >= d_marg).mean())
+        p_marg = float((1 + (null_marg >= d_marg).sum()) / (1 + n_perms))   # +1 smoothed
         row = {"biome": b, "n_imgs": int(b_imgs.sum()),
                "n_motifs_in_biome": int(in_b.sum()),
                "delta": d_marg, "p_one_sided": p_marg}
@@ -90,7 +90,7 @@ def residualised_test(motif_emb, motif_ids, img_emb, img_meta,
                             per_t[shuf].mean() - per_t[~shuf].mean())
                     null_strat[k] = float(np.mean(ds))
                 row["delta_strat"] = d_strat
-                row["p_strat"] = float((null_strat >= d_strat).mean())
+                row["p_strat"] = float((1 + (null_strat >= d_strat).sum()) / (1 + n_perms))   # +1 smoothed
         rows.append(row)
     return pd.DataFrame(rows).sort_values("delta", ascending=False)
 
@@ -122,12 +122,12 @@ def main():
 
     # ============ Places365 ============
     print("\n=== Places365: marginal only ===", flush=True)
-    p365_emb = np.load(EMB / "places365_strict/img_emb.npy")
+    p365_emb = np.load(EMB / "places365_dedup/img_emb.npy")
     p365_meta = pd.read_parquet(
-        EMB / "places365_strict/img_paths.parquet").reset_index(drop=True)
+        EMB / "places365_dedup/img_paths.parquet").reset_index(drop=True)
     df_p = residualised_test(motif_emb, motif_ids, p365_emb, p365_meta,
                               stratify_taxon=False)
-    out = EMB / "places365_strict/v3_biome_test_sentpool_resid.csv"
+    out = EMB / "places365_dedup/v3_biome_test_sentpool_resid.csv"
     df_p.to_csv(out, index=False)
     print(f"  μΔ marg = {df_p['delta'].mean()*1000:+.3f}", flush=True)
 

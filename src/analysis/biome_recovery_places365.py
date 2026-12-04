@@ -62,9 +62,9 @@ def main():
     motif_ids = meta[v]["motif_id"].astype(str).tolist()
     me = me / (np.linalg.norm(me, axis=1, keepdims=True) + 1e-12)
 
-    pe = np.load(EMB / "places365_strict/img_emb.npy").astype(np.float32)
+    pe = np.load(EMB / "places365_dedup/img_emb.npy").astype(np.float32)
     pe = pe / (np.linalg.norm(pe, axis=1, keepdims=True) + 1e-12)
-    pm = pd.read_parquet(EMB / "places365_strict/img_paths.parquet").reset_index(drop=True)
+    pm = pd.read_parquet(EMB / "places365_dedup/img_paths.parquet").reset_index(drop=True)
     img_biome = pm["photo_biome_wwf"].fillna("").values
 
     pbmap = primary_biome(motif_ids)
@@ -96,12 +96,15 @@ def main():
     pct = 1.0 - (own_rank - 1) / (K - 1)
     mean_pct = pct.mean()
     rng0 = np.random.default_rng(0)
-    null_pct = []
+    null_pct = []; null_cmc = []
     for _ in range(2000):
-        perm = rng0.integers(0, K, size=len(ownk))
+        perm = rng0.permutation(ownk)   # shuffle the observed labels: keeps biome frequencies
         rr = np.array([1 + int((Pk[m] > Pk[m, perm[m]]).sum()) for m in range(len(perm))])
         null_pct.append((1.0 - (rr - 1) / (K - 1)).mean())
+        null_cmc.append([(rr <= k).mean() for k in range(1, K + 1)])
     null_pct = np.array(null_pct)
+    chance = np.array(null_cmc).mean(axis=0)   # label-permutation baseline
+    top1_chance = chance[0]
     p_pct = (1 + int((null_pct >= mean_pct).sum())) / (1 + len(null_pct))
 
     # ---- Panel B: PCA-50 of the myth x scene geometry, per-biome decodability ----
@@ -147,13 +150,13 @@ def main():
     kx = np.arange(1, K + 1)
     axR.fill_between(kx, chance, cmc, color="#cf6f3f", alpha=0.18, zorder=1)
     axR.plot(kx, cmc, "-o", color="#cf6f3f", lw=2.6, ms=6, zorder=3, label="observed (marginal)")
-    axR.plot(kx, chance, "--", color="#888", lw=1.6, zorder=2, label="chance (random biome)")
+    axR.plot(kx, chance, "--", color="#888", lw=1.6, zorder=2, label="shuffled own-biome labels")
     axR.set_xlim(1, K); axR.set_ylim(0, 1.0); axR.set_xticks(kx)
     axR.set_xlabel("own biome within top-$k$ most-similar scene biomes", fontsize=10)
     axR.set_ylabel("fraction of myths", fontsize=10)
     sig = "$p<0.001$" if p_pct < 0.001 else f"$p={p_pct:.3f}$"
     axR.set_title("A  Own-biome retrieval on Places365 scenes\n"
-                  f"mean percentile {mean_pct:.2f} vs 0.50 by chance ({sig})",
+                  f"mean percentile {mean_pct:.2f} vs {null_pct.mean():.2f} under shuffled labels ({sig})",
                   fontsize=11.5, fontweight="bold", loc="left")
     axR.legend(fontsize=9, loc="lower right", frameon=True)
     for s in axR.spines.values(): s.set_color("#ccc")

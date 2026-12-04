@@ -29,7 +29,7 @@ def load():
     li = pd.read_csv(EMB / "inat_basic/v3_biome_test_sentpool_resid.csv")
     li = li[["biome", "delta_strat", "p_strat"]].rename(
         columns={"delta_strat": "delta", "p_strat": "p"})
-    lp = pd.read_csv(EMB / "places365_strict/v3_biome_test_sentpool_resid.csv")
+    lp = pd.read_csv(EMB / "places365_dedup/v3_biome_test_sentpool_resid.csv")
     lp = lp[["biome", "delta", "p_one_sided"]].rename(columns={"p_one_sided": "p"})
     mi = pd.read_csv(LAD / "nolll_perbiome_inat.csv")[
         ["biome", "delta_raw", "p_matched", "q_matched"]].rename(

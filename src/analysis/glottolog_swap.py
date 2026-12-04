@@ -32,36 +32,57 @@ N_PERMS = 1000
 
 
 def macroarea_from_coords(lat, lon):
-    """Approximate Glottolog macro-area from coordinates. Returns one of
-    Africa, Australia, Eurasia, North America, Papunesia, South America,
-    or None if ambiguous / out of range."""
+    """Glottolog macro-area from a tradition's coordinates. Returns one of
+    Africa, Australia, Eurasia, North America, Papunesia, South America.
+
+    Boundaries follow Glottolog's macro-area definitions (Hammarstrom &
+    Donohue 2014): mainland Southeast Asia, the Near East and Arabia belong
+    to Eurasia; Central America down to Panama belongs to North America; the
+    Pacific islands, including Polynesia, belong to Papunesia."""
     if lat is None or lon is None or pd.isna(lat) or pd.isna(lon):
         return None
     # Australia first (clear continental boundary)
     if -45 <= lat <= -10 and 110 <= lon <= 155:
         return "Australia"
-    # Papunesia: New Guinea, Indonesia, Philippines, Pacific islands
-    if -15 <= lat <= 25 and 95 <= lon <= 180:
+    # Mainland Southeast Asia and South China -> Eurasia (not Papunesia)
+    if 8 <= lat <= 25 and 95 <= lon <= 110:
+        return "Eurasia"
+    # Papunesia: insular Southeast Asia, New Guinea, Pacific islands
+    if -15 <= lat <= 25 and 110 < lon <= 180:
         return "Papunesia"
-    if -45 <= lat <= 0 and 155 <= lon <= 180:
+    if -15 <= lat < 8 and 95 <= lon <= 110:
         return "Papunesia"
-    if -25 <= lat <= -10 and 155 <= lon <= 180:
+    if -50 <= lat <= 0 and 155 <= lon <= 180:
         return "Papunesia"
-    # North America
+    # Polynesia east of the date line (Hawaii, Samoa, Tonga, Tahiti, Easter I.)
+    if -50 <= lat <= 30 and lon <= -120:
+        return "Papunesia"
+    if -50 <= lat <= 0 and -120 < lon <= -100:
+        return "Papunesia"
+    # North America, including Greenland and Central America to Panama
     if 15 <= lat <= 75 and -170 <= lon <= -50:
         return "North America"
-    if 50 <= lat <= 80 and -180 <= lon <= -50:
+    if 50 <= lat <= 85 and -180 <= lon <= -30:
         return "North America"  # Alaska, Greenland
+    if 7.2 <= lat < 15 and -93 <= lon <= -77:
+        return "North America"  # Central America
     # South America
     if -56 <= lat <= 15 and -85 <= lon <= -34:
         return "South America"
+    # Near East and Arabia -> Eurasia: east of the Suez / Red Sea line
+    if 12 <= lat <= 35 and lon <= 60:
+        red_sea_lon = 43.5 - (lat - 12.5) * (11.0 / 17.5)
+        if lon > red_sea_lon:
+            return "Eurasia"
     # Africa
     if -35 <= lat <= 35 and -20 <= lon <= 55:
         return "Africa"
-    # Eurasia (default for remaining northern landmass)
-    if lat > 25 and lon >= -15:
+    if 35 < lat <= 37.5 and -10 <= lon <= 11.5:
+        return "Africa"  # Maghreb coast
+    # Eurasia (remaining northern landmass, Iceland, South Asia)
+    if lat > 25 and lon >= -30:
         return "Eurasia"
-    if 5 <= lat <= 25 and 25 <= lon <= 100:
+    if 0 <= lat <= 25 and 55 <= lon <= 100:
         return "Eurasia"
     return None
 

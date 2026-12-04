@@ -112,8 +112,8 @@ def imgset(which):
         ie = np.load(EMB / "inat_basic/img_emb.npy")
         m = pd.read_parquet(EMB / "inat_basic/img_paths.parquet").reset_index(drop=True)
         return ie, m["photo_biome_wwf"].fillna("").values, m["iconic_taxon"].fillna("").values
-    pe = np.load(EMB / "places365_strict/img_emb.npy")
-    m = pd.read_parquet(EMB / "places365_strict/img_paths.parquet").reset_index(drop=True)
+    pe = np.load(EMB / "places365_dedup/img_emb.npy")
+    m = pd.read_parquet(EMB / "places365_dedup/img_paths.parquet").reset_index(drop=True)
     return pe, m["photo_biome_wwf"].fillna("").values, None
 
 

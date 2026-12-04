@@ -16,7 +16,7 @@ LAD = EMB / "ladder"
 OUT = ROOT / "paper/figures/fig5_nolll.png"
 
 ORDER = ["SpecA", "Semi", "Universal"]
-LABEL = {"SpecA": "Spec A\n(biome-specific)", "Semi": "Semi", "Universal": "Universal"}
+LABEL = {"SpecA": "Biome-specific", "Semi": "Semi", "Universal": "Universal"}
 
 
 def main():
@@ -29,11 +29,11 @@ def main():
     fig, ax = plt.subplots(figsize=(8.4, 5.4))
     fig.patch.set_facecolor("white"); ax.set_facecolor("white")
     ax.plot(x, llm_mu.values, "-o", color="#3a7d44", lw=2.6, ms=9,
-            label="remove the names (LLM-strip)", zorder=3)
+            label="remove the names (anonymised text)", zorder=3)
     lo = nm["mu"] - nm["ci_lo"]; hi = nm["ci_hi"] - nm["mu"]
     ax.errorbar(x, nm["mu"].values, yerr=[lo.values, hi.values], color="#222",
                 marker="s", ms=8, lw=2.6, capsize=4,
-                label="hold the names constant (raw myths)", zorder=3)
+                label="hold the names constant (original texts)", zorder=3)
     # green (LLM-strip) labels sit below their marker, black (matched) above,
     # with a fixed pixel offset so they never collide where the lines cross
     for xi in x:

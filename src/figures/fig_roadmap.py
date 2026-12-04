@@ -83,19 +83,19 @@ def main():
                                      linewidth=1.3, color="#999", zorder=1))
 
     box(ax, cols[0][0], ytop, w, h, cols[0][1], cols[0][2],
-        "1  ·  Remove the names", "Figs 3, 4, 6, 7",
+        "1  ·  Remove the names", "Figs 4, 5, 7, 8",
         "Strip every species, place, and people from the myth, then "
         "re-score what remains with the stratified Δ.",
         "Anonymised myth still aligns: 8/14 biomes (FDR), iNat + Places365, "
         "four models.")
     box(ax, cols[1][0], ytop, w, h, cols[1][1], cols[1][2],
-        "2  ·  Hold the names constant", "Fig 5  ·  S6",
-        "Keep the raw myth. Shuffle the biome label only among myths "
+        "2  ·  Hold the names constant", "Fig 6  ·  S7–S9",
+        "Keep the original text. Shuffle the biome label only among myths "
         "with the same species, place, and people.",
         "Alignment exceeds naming: 6/14 biomes survive (FDR), converging "
         "with strategy 1.")
     box(ax, cols[2][0], ytop, w, h, cols[2][1], cols[2][2],
-        "3  ·  Read it off the geometry", "Fig 8",
+        "3  ·  Read it off the geometry", "Figs 9, 10",
         "Describe each myth by its similarity to all 46,481 images. "
         "Biome labels are never used to build this space.",
         "Biome is recoverable unsupervised: 9/9 well-sampled biomes "

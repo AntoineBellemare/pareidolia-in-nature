@@ -95,17 +95,17 @@ def main():
           f"{np.corrcoef(breadth[valid_motif], lnv[valid_motif])[0,1]:+.3f}", flush=True)
     print("Aggregate breadth gradient (stratified muDelta x1e-3) within length terciles:", flush=True)
     lt = np.quantile(length[valid_motif], [1/3, 2/3])
-    print(f"  {'length':8s} {'specific(<=3)':>14s} {'mid(4-9)':>10s} {'universal(>=10)':>16s}", flush=True)
+    print(f"  {'length':8s} {'specific(<=3)':>14s} {'semi(4-7)':>10s} {'universal(>=8)':>16s}", flush=True)
     for lo, hi, lab in [(-1, lt[0], "short"), (lt[0], lt[1], "mid"), (lt[1], 1e9, "long")]:
         lm = valid_motif & (length > lo) & (length <= hi)
         spec = agg_mu(lm & (breadth <= 3))
-        midb = agg_mu(lm & (breadth >= 4) & (breadth <= 9))
-        univ = agg_mu(lm & (breadth >= 10))
+        midb = agg_mu(lm & (breadth >= 4) & (breadth <= 7))
+        univ = agg_mu(lm & (breadth >= 8))
         print(f"  {lab:8s} {spec:14.3f} {midb:10.3f} {univ:16.3f}", flush=True)
     print("Overall (all lengths):", flush=True)
     print(f"  specific={agg_mu(valid_motif & (breadth<=3)):.3f}  "
-          f"mid={agg_mu(valid_motif & (breadth>=4) & (breadth<=9)):.3f}  "
-          f"universal={agg_mu(valid_motif & (breadth>=10)):.3f}", flush=True)
+          f"mid={agg_mu(valid_motif & (breadth>=4) & (breadth<=7)):.3f}  "
+          f"universal={agg_mu(valid_motif & (breadth>=8)):.3f}", flush=True)
 
 
 if __name__ == "__main__":

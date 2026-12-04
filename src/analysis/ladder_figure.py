@@ -55,7 +55,7 @@ def main(proj_mu=None):
                  va="center", ha="left", fontsize=8.5, color="#333")
     axA.set_yticks(yA); axA.set_yticklabels([nice[c] for c in seqA], fontsize=9.5)
     axA.set_xlim(0, 1.55)
-    axA.set_xlabel(r"stratified $\mu\Delta$ ($\times 10^{-3}$, raw-Russian frame)",
+    axA.set_xlabel(r"stratified $\mu\Delta$ ($\times 10^{-3}$, original-text frame)",
                    fontsize=9.5)
     axA.set_title("A  Each channel is biome-diagnostic\n"
                   r"species bag $>$ full myth",

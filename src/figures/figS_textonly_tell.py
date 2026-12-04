@@ -48,7 +48,7 @@ def main():
                 f"{b.get_height():+.2f}", ha="center", va="bottom", fontsize=9,
                 fontweight="bold", color="#222")
     ax.axhline(0.406, color="#c0392b", ls="--", lw=1.2,
-               label="full-corpus headline (+0.41)")
+               label="full-corpus value (+0.41)")
     ax.axhline(0, color="#666", lw=0.8)
     ax.set_xticks(x); ax.set_xticklabels(groups, fontsize=9.5)
     ax.set_ylabel(r"within-taxon stratified $\mu\Delta$ ($\times 10^{-3}$)", fontsize=10)

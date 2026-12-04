@@ -22,20 +22,8 @@ OUT = ROOT / "paper/figures"
 from make_phase2_figures import short_biome, biome_color
 
 
-def macroarea_from_coords(lat, lon):
-    if lat is None or lon is None or pd.isna(lat) or pd.isna(lon):
-        return None
-    if -45 <= lat <= -10 and 110 <= lon <= 155: return "Australia"
-    if -15 <= lat <= 25 and 95 <= lon <= 180: return "Papunesia"
-    if -45 <= lat <= 0 and 155 <= lon <= 180: return "Papunesia"
-    if -25 <= lat <= -10 and 155 <= lon <= 180: return "Papunesia"
-    if 15 <= lat <= 75 and -170 <= lon <= -50: return "North America"
-    if 50 <= lat <= 80 and -180 <= lon <= -50: return "North America"
-    if -56 <= lat <= 15 and -85 <= lon <= -34: return "South America"
-    if -35 <= lat <= 35 and -20 <= lon <= 55: return "Africa"
-    if lat > 25 and lon >= -15: return "Eurasia"
-    if 5 <= lat <= 25 and 25 <= lon <= 100: return "Eurasia"
-    return None
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from glottolog_swap import macroarea_from_coords  # single shared macro-area rule
 
 MACRO_COL = {"Africa": "#d98a3d", "Australia": "#b8553f", "Eurasia": "#4a7fb5",
              "North America": "#5fa86a", "Papunesia": "#9e6cb4",

@@ -67,11 +67,11 @@ def main():
         for sp in ax.spines.values():
             sp.set_color("#ccc")
         extra = f"; {len(sig) - len(mapped)} more sig. but $<10$ traditions" if len(sig) > len(mapped) else ""
-        ax.set_title(f"{title}  ({len(mapped)} of {len(sig)} FDR-significant mapped{extra})",
+        ax.set_title(f"{title}\n({len(mapped)} of {len(sig)} FDR-significant mapped{extra})",
                      fontsize=10.8, pad=6)
 
-    render(axA, llm, "delta_strat", "A. Remove the names (LLM-strip, stratified)")
-    render(axB, mat, "delta_raw", "B. Hold the names constant (raw + matched null)")
+    render(axA, llm, "delta_strat", "A. Remove the names (anonymised text, stratified)")
+    render(axB, mat, "delta_raw", "B. Hold the names constant (original texts, matched null)")
 
     from matplotlib.patches import Patch
     fig.legend(handles=[Patch(facecolor="#fdae61", label="aligned (warmer = stronger, within panel)"),

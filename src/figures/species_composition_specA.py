@@ -59,9 +59,8 @@ CAT_LABEL = {
 def main():
     print("Loading abstracts + v6 hypernym …", flush=True)
     abs_raw = pd.read_parquet(MAP / "motif_abstracts.parquet").fillna("")
-    grouped = (abs_raw.groupby("motif_id")
-               .apply(lambda g: " ".join(g["abstract_ru"].tolist()),
-                      include_groups=False)
+    grouped = (abs_raw.groupby("motif_id")["abstract_ru"]
+               .agg(" ".join)
                .reset_index(name="raw_text"))
     motifs_full = pd.read_parquet(MAP / "motifs.parquet")[
         ["motif_id", "name_en", "description_en"]].fillna("")
@@ -221,13 +220,13 @@ def main():
         return im
 
     im1 = _heat(axes[0], mat_spec,
-                "Spec A subset (≤3 biomes, ≥3 own-trads per biome)\n"
+                "Biome-specific motifs (≤3 biomes, ≥3 own-trads per biome)\n"
                 "% biome-specific motifs mentioning ≥1 word of category",
                 "YlOrRd", 0, max(80, mat_spec.max()),
                 show_y=True)
     abs_diff_max = max(20, float(np.percentile(np.abs(mat_diff), 95)))
     im2 = _heat(axes[1], mat_diff,
-                "Difference (Spec A − all-in-biome)\n"
+                "Difference (biome-specific − all-in-biome)\n"
                 "+ : category over-represented in biome-specific vs universals",
                 "RdBu_r", -abs_diff_max, abs_diff_max,
                 fmt="{:+.0f}", show_y=False)

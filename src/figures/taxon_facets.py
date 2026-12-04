@@ -94,7 +94,7 @@ def main():
             .sort_values("delta", ascending=False))
     biomes = base["biome"].tolist()
     suptitle = (
-        "Biome × Taxon — Mythology–imagery alignment   ·   full LLM-clean "
+        "Biome × Taxon — Mythology–imagery alignment   ·   full anonymised "
         "corpus, BH-FDR corrected\n"
         "Sentence-pooled SigLIP-2 (English-anonymised Berezkin abstracts).   "
         "iNaturalist photos, n = 46,481."

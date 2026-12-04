@@ -106,12 +106,15 @@ def main():
     mean_pct = pct.mean()
     # permutation null on mean percentile (shuffle which biome is "own")
     rng0 = np.random.default_rng(0)
-    null_pct = []
+    null_pct = []; null_cmc = []
     for _ in range(2000):
-        perm = rng0.integers(0, K, size=len(ownk))
+        perm = rng0.permutation(ownk)   # shuffle the observed labels: keeps biome frequencies
         rr = np.array([1 + int((Pk[m] > Pk[m, perm[m]]).sum()) for m in range(len(perm))])
         null_pct.append((1.0 - (rr - 1) / (K - 1)).mean())
+        null_cmc.append([(rr <= k).mean() for k in range(1, K + 1)])
     null_pct = np.array(null_pct)
+    chance = np.array(null_cmc).mean(axis=0)   # label-permutation baseline
+    top1_chance = chance[0]
     p_pct = (1 + int((null_pct >= mean_pct).sum())) / (1 + len(null_pct))
 
     # ---- per-biome decodability vs a proper label-shuffled null ----
@@ -155,13 +158,14 @@ def main():
     axR.fill_between(kx, chance, cmc, color="#cf6f3f", alpha=0.18, zorder=1)
     axR.plot(kx, cmc, "-o", color="#cf6f3f", lw=2.6, ms=6, zorder=3,
              label="observed (taxon-stratified)")
-    axR.plot(kx, chance, "--", color="#888", lw=1.6, zorder=2, label="chance (random biome)")
+    axR.plot(kx, chance, "--", color="#888", lw=1.6, zorder=2, label="shuffled own-biome labels")
     axR.set_xlim(1, K); axR.set_ylim(0, 1.0)
     axR.set_xticks(kx)
     axR.set_xlabel("own biome within top-$k$ most-similar image biomes", fontsize=10)
     axR.set_ylabel("fraction of myths", fontsize=10)
     axR.set_title("A  Own-biome retrieval ranks above chance\n"
-                  f"mean percentile {mean_pct:.2f} vs 0.50 by chance ($p<0.001$)",
+                  f"mean percentile {mean_pct:.2f} vs {null_pct.mean():.2f} under shuffled labels "
+                  + ("($p<0.001$)" if p_pct < 0.001 else f"($p={p_pct:.3f}$)"),
                   fontsize=11.5, fontweight="bold", loc="left")
     axR.legend(fontsize=9, loc="lower right", frameon=True)
     for s in axR.spines.values(): s.set_color("#ccc")
