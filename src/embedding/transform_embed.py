@@ -56,14 +56,61 @@ def load(path):
         return None
 
 
-def texture(img, seed):
+def texture(img, seed, grid=GRID):
     a = np.asarray(img)
-    t = SIDE // GRID
-    tiles = [a[i * t:(i + 1) * t, j * t:(j + 1) * t] for i in range(GRID) for j in range(GRID)]
+    t = SIDE // grid
+    tiles = [a[i * t:(i + 1) * t, j * t:(j + 1) * t] for i in range(grid) for j in range(grid)]
     order = np.random.default_rng(seed).permutation(len(tiles))
-    rows = [np.concatenate([tiles[order[i * GRID + j]] for j in range(GRID)], 1)
-            for i in range(GRID)]
+    rows = [np.concatenate([tiles[order[i * grid + j]] for j in range(grid)], 1)
+            for i in range(grid)]
     return Image.fromarray(np.concatenate(rows, 0))
+
+
+def pixels(img, seed):
+    """Colour without texture: every pixel moved to a random place."""
+    a = np.asarray(img).reshape(-1, 3)
+    a = a[np.random.default_rng(seed).permutation(len(a))]
+    return Image.fromarray(a.reshape(SIDE, SIDE, 3))
+
+
+def phase(img, seed):
+    """Keep each channel's amplitude spectrum, randomise the phase (one random
+    phase field shared by the three channels, so colour relations are kept)."""
+    a = np.asarray(img).astype(np.float32)
+    noise = np.angle(np.fft.fft2(np.random.default_rng(seed).random((SIDE, SIDE))))
+    out = np.empty_like(a)
+    for c in range(3):
+        f = np.fft.fft2(a[..., c])
+        x = np.fft.ifft2(np.abs(f) * np.exp(1j * (np.angle(f) + noise))).real
+        x = (x - x.mean()) / (x.std() + 1e-6) * a[..., c].std() + a[..., c].mean()
+        out[..., c] = x
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
+
+
+@torch.no_grad()
+def phase_batch(imgs, seeds, dev="cuda"):
+    """Same transformation as `phase`, batched on the GPU."""
+    a = torch.from_numpy(np.stack([np.asarray(i) for i in imgs])).to(dev).float().permute(0, 3, 1, 2)
+    noise = np.stack([np.random.default_rng(int(s)).random((SIDE, SIDE)) for s in seeds])
+    noise = torch.angle(torch.fft.fft2(torch.from_numpy(noise).to(dev)))[:, None].float()
+    f = torch.fft.fft2(a)
+    x = torch.fft.ifft2(f.abs() * torch.exp(1j * (torch.angle(f) + noise))).real
+    m, s = a.mean((2, 3), keepdim=True), a.std((2, 3), keepdim=True)
+    x = (x - x.mean((2, 3), keepdim=True)) / (x.std((2, 3), keepdim=True) + 1e-6) * s + m
+    x = x.clamp(0, 255).to(torch.uint8).permute(0, 2, 3, 1).cpu().numpy()
+    return [Image.fromarray(i) for i in x]
+
+
+# Texture conditions, from most to least structure kept
+TEX = {
+    "resized": lambda im, s: im,  # baseline, same 384 px resize as every condition
+    "grid4": lambda im, s: texture(im, s, 4),
+    "grid16": lambda im, s: texture(im, s, 16),
+    "grid32": lambda im, s: texture(im, s, 32),
+    "grey16": lambda im, s: texture(ImageOps.grayscale(im).convert("RGB"), s, 16),
+    "phase": phase,
+    "pixels": pixels,
+}
 
 
 def shape(img):
@@ -100,6 +147,18 @@ class Models:
             f = f.pooler_output
         f = f / f.norm(dim=-1, keepdim=True)
         return f.float().cpu().numpy()
+
+    @torch.no_grad()
+    def embed_fast(self, images):
+        """Same as `embed` for 384 px images (SigLIP-2 rescales to [-1, 1]),
+        in half precision: cosine with `embed` above 0.9999."""
+        x = torch.from_numpy(np.stack([np.asarray(i) for i in images])).to(self.dev)
+        x = (x.permute(0, 3, 1, 2).float() / 255 - 0.5) / 0.5
+        with torch.autocast("cuda", dtype=torch.float16):
+            f = self.model.get_image_features(pixel_values=x)
+        f = getattr(f, "pooler_output", f).float()
+        f = f / f.norm(dim=-1, keepdim=True)
+        return f.cpu().numpy()
 
     @torch.no_grad()
     def masks(self, images, taxa):
@@ -209,6 +268,74 @@ def images():
     print("done", int(ok.sum()), "of", n, "mean masked fraction", float(np.nanmean(frac)))
 
 
+def corpus(name):
+    """Row-aligned photo table and output folder for a corpus."""
+    if name == "inat":
+        return table(), OUT, "photo_id"
+    im = pd.read_parquet(EMB / "places365_dedup/img_paths.parquet").reset_index(drop=True)
+    im["file"] = [ROOT / "dataset/imagery/places365/images" / s for s in im["sub_path"]]
+    im["photo_id"] = np.arange(len(im)) + 1_000_000
+    return im, EMB / "places365_dedup/transformed", "photo_id"
+
+
+def texture_preview():
+    im, _, _ = corpus("inat")
+    idx = np.random.default_rng(5).choice(len(im), 6, replace=False)
+    w = 160
+    names = ["original", "grid4", "grid8"] + list(TEX)[2:]
+    sheet = Image.new("RGB", (w * len(names), w * len(idx)), "white")
+    for r, i in enumerate(idx):
+        img = load(im["file"][i]); s = int(im["photo_id"][i])
+        pics = [img, TEX["grid4"](img, s), texture(img, s)] + [TEX[k](img, s) for k in list(TEX)[2:]]
+        for c, p in enumerate(pics):
+            sheet.paste(p.resize((w, w)), (c * w, r * w))
+    OUT.mkdir(parents=True, exist_ok=True)
+    sheet.save(OUT / "texture_preview.png")
+    print("columns:", " | ".join(names))
+
+
+def texture_images(name):
+    """Embed every photograph of a corpus under each texture condition."""
+    from concurrent.futures import ThreadPoolExecutor
+    M = Models(seg=False)
+    im, out_dir, _ = corpus(name)
+    conds = dict(TEX)
+    conds = {"resized": conds.pop("resized"), "grid8": lambda i, s: texture(i, s), **conds}
+    n = len(im)
+    out = {k: np.zeros((n, 1024), np.float32) for k in conds}
+    ok = np.zeros(n, bool)
+    pool = ThreadPoolExecutor(8)
+    ids, files = im["photo_id"].values, im["file"].values
+
+    cpu = {k: fn for k, fn in conds.items() if k != "phase"}
+
+    def prep(args):
+        f, s = args
+        img = load(f)
+        return None if img is None else {"_img": img, **{k: fn(img, int(s)) for k, fn in cpu.items()}}
+
+    for s0 in range(0, n, BATCH):
+        sl = np.arange(s0, min(s0 + BATCH, n))
+        res = list(pool.map(prep, zip(files[sl], ids[sl])))
+        good = [k for k, x in enumerate(res) if x is not None]
+        if not good:
+            continue
+        rows = sl[good]
+        ph = phase_batch([res[g]["_img"] for g in good], ids[rows])
+        for g, p in zip(good, ph):
+            res[g]["phase"] = p
+        for k in conds:
+            out[k][rows] = M.embed_fast([res[g][k] for g in good])
+        ok[rows] = True
+        if (s0 // BATCH) % 50 == 0:
+            print(f"{s0 + len(sl)}/{n}", flush=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for k in conds:
+        np.save(out_dir / f"img_emb_{k}.npy", out[k])
+    pd.DataFrame({"photo_id": ids, "ok": ok}).to_parquet(out_dir / "meta_texture.parquet")
+    print("done", int(ok.sum()), "of", n)
+
+
 def bags():
     M = Models(seg=False)
     df = pd.read_csv(ROOT / "dataset/analysis/pos_bags.csv").fillna("")
@@ -235,4 +362,9 @@ def bags():
 
 
 if __name__ == "__main__":
-    {"check": check, "preview": preview, "images": images, "bags": bags}[sys.argv[1]]()
+    task = sys.argv[1]
+    if task == "texture":
+        texture_images(sys.argv[2] if len(sys.argv) > 2 else "inat")
+    else:
+        {"check": check, "preview": preview, "images": images, "bags": bags,
+         "texture_preview": texture_preview}[task]()
